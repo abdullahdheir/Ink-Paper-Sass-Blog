@@ -41,6 +41,6 @@ class IncrementAuthorViews
 
         Cookie::queue('viewed_authors', serialize($authors), 60); // Store the cookie for 1 day
 
-        Cache::re
+        // Cache::re
     }
 }
