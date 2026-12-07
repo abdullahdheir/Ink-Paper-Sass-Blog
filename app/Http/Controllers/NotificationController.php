@@ -38,8 +38,8 @@ class NotificationController extends Controller
     {
         $count = auth()->user()->notifications()->whereNull('read_at')->count();
 
-        return response()->json([
-            'status' => 'success',
+
+        return $this->respondGeneral(ResponseStatus::SUCCESS, 200, 'The Notification marked as read', [], [
             'unread_count' => $count,
         ]);
     }

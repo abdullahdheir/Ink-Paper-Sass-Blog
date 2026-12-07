@@ -9,6 +9,8 @@ use App\Http\Controllers\CommentController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\PublicController;
 use App\Http\Controllers\TagController;
+use App\Http\Controllers\FeedController;
+use App\Http\Controllers\NewsletterController;
 use Illuminate\Support\Facades\Route;
 
 require_once __DIR__ . '/admin.php';
@@ -22,6 +24,15 @@ Route::controller(PublicController::class)->group(function () {
     Route::get('/', 'feed')->name('feed');
     Route::get('/search', 'search')->name('search');
 });
+
+// Feed AJAX routes (with CSRF protection)
+Route::prefix('feed')->name('feed.')->controller(FeedController::class)->group(function () {
+    Route::get('/posts', 'posts')->name('posts');
+    Route::get('/tags', 'tags')->name('tags');
+    Route::get('/authors/recommended', 'recommendedAuthors')->name('authors.recommended');
+});
+
+Route::post('/newsletter/subscribe', [NewsletterController::class, 'subscribe'])->name('newsletter.subscribe');
 
 Route::middleware('auth:web')->group(function () {
 
